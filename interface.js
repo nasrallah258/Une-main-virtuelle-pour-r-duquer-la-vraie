@@ -15,7 +15,7 @@ function message_handler(data){
                 if (charts.hasOwnProperty(chart_name)){
                     const now = Date.now();
                     let label = Math.round((now -beginning_exercise_time)/100)/10
-                    add_data_to_chart(label, value, charts[chart_name])
+                    add_data_to_chart(label, value, charts[chart_name], 250)
                 }
             }
             break;
@@ -25,7 +25,7 @@ function message_handler(data){
             let times_FTT = data["times"];
 
             for (let i = 0; i < times_FTT.length; i++){
-                add_data_to_chart(i, times_FTT[i], graph_FTT)
+                add_data_to_chart(i, times_FTT[i], graph_FTT, 14)
             }
             let independence = data["independence"]
             let pinky_ind = document.getElementById("Pinky_IND");
@@ -53,7 +53,7 @@ function message_handler(data){
             data_to_save["HOC"] = data;
             let times_HOC = data["times"];
             for (let i = 0; i < times_HOC.length; i++){
-                add_data_to_chart(i, times_HOC[i], graph_HOC)
+                add_data_to_chart(i, times_HOC[i], graph_HOC, 9)
             }
             let rom = data["rom"]
             let pinky_range = document.getElementById("Pinky_Range");
@@ -242,10 +242,10 @@ args
     value : the value of the data piont (y axis)
     chart : the chart object
 */
-function add_data_to_chart(time, value, chart){
+function add_data_to_chart(time, value, chart, max_nb_el){
     chart.data.labels.push(time);
     chart.data.datasets[0].data.push(value);
-    if (chart.data.labels.length > 250) {
+    if (chart.data.labels.length > max_nb_el) {
         chart.data.labels.shift();
         chart.data.datasets[0].data.shift();
     }
