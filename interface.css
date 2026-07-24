@@ -1,0 +1,74 @@
+body {
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+#UI{
+    display: flex;
+    width:100%;
+}
+
+#controller {
+    flex: 1;
+}
+
+#live_data {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+#statistics_FTT, #statistics_HOC, #statistics_SFO{
+    flex-direction: column;
+    align-items: center;
+}
+
+.statistics_boxes{
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+}
+
+.stat_box{
+    background-color: #F0F0FF;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 25%;
+    text-align: center;
+}
+
+.finger_title{
+    font-size: 1.5em;
+}
+
+.section_title{
+    font-size: 1.2em;
+    text-align: center;
+    font-weight: bold;
+}
+
+.metric_info{
+    font-weight: bold;
+    text-align: left;
+}
+
+#instruction_box, #menu_file{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#instr{
+    margin-left: 10px;
+}
+
+#instruction_box{
+    justify-content: center;
+}
+
+#menu_file{
+    justify-content: space-around;
+}

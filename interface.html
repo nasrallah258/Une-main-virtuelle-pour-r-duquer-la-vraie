@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glove Controller</title>
+    <link rel="stylesheet" type="text/css" href="interface.css">
+</head>
+<body>
+
+<h1>Glove Controller</h1>
+
+<div id="UI">
+    <div id = "controller">
+        <div id = "menu">
+            <select onChange="change_displayed_task()" id="taskSelect">
+                <option value="FTT">Finger Tapping</option>
+                <option value="SFO">Sequential Finger Opposition</option>
+                <option value="HOC">Hand Opening and Closing</option>
+            </select>
+            <button onclick="start_task()">Start</button>
+            <select onChange="change_hand()" id="handSelect">
+                <option value="right">Right Hand</option>
+                <option value="left">Left Hand</option>
+            </select>
+            <div id = "instruction_box">
+                <p>Follow this instruction : </p>
+                <p id="instr"></p>
+            </div>
+            <div id="menu_file">
+                <button onclick="download_data();">Download Data</button>
+                <input type="file" id="metricLoader">
+            </div>
+        </div>
+        <div id = "statistics_FTT">
+            <div class="statistics_boxes">
+                <div class="stat_box">
+                    <p class = "finger_title">Pinky</p>
+                    <p class = "section_title">Dependence</p>
+                    <p id="Pinky_IND">Unknown</p>
+                </div>
+                <div class="stat_box">
+                    <p class = "finger_title">Ring Finger</p>
+                    <p class = "section_title">Dependence</p>
+                    <p id="Ring_IND">Unknown</p>
+                </div>
+                <div class="stat_box">
+                    <p class = "finger_title">Middle Finger</p>
+                    <p class = "section_title">Dependence</p>
+                    <p id="Middle_IND">Unknown</p>
+                </div>
+            </div>
+        </div>
+        <div id = "statistics_SFO">
+            <div class="statistics_boxes">
+                <div id = "Pinky_stats" class="stat_box">
+                    <p class = "finger_title">Pinky</p>
+                    <p class = "section_title">Ruggedness</p>
+                    <p class = "metric_info">Number of sub-movements :</p>
+                    <p id="Pinky_NSM">Unknown</p>
+                    <p class = "metric_info">dimensionless squared jerk :</p>
+                    <p id="Pinky_LDSJ">Unknown</p>
+                    <p class = "metric_info">Sparc :</p>
+                    <p id="Pinky_SPARC">Unknown</p>
+                    <p class = "section_title">Time</p>
+                    <p id="Pinky_Time">Unknown</p>
+                </div>
+                <div id = "Ring_stats" class="stat_box">
+                    <p class = "finger_title">Ring Finger</p>
+                    <p class = "section_title">Ruggedness</p>
+                    <p class = "metric_info">Number of sub-movements :</p>
+                    <p id="Ring_NSM">Unknown</p>
+                    <p class = "metric_info">dimensionless squared jerk :</p>
+                    <p id="Ring_LDSJ">Unknown</p>
+                    <p class = "metric_info">Sparc :</p>
+                    <p id="Ring_SPARC">Unknown</p>
+                    <p class = "section_title">Time</p>
+                    <p id="Ring_Time">Unknown</p>
+                </div>
+                <div id = "Middle_stats" class="stat_box">
+                    <p class = "finger_title">Middle Finger</p>
+                    <p class = "section_title">Ruggedness</p>
+                    <p class = "metric_info">Number of sub-movements :</p>
+                    <p id="Middle_NSM">Unknown</p>
+                    <p class = "metric_info">dimensionless squared jerk :</p>
+                    <p id="Middle_LDSJ">Unknown</p>
+                    <p class = "metric_info">Sparc :</p>
+                    <p id="Middle_SPARC">Unknown</p>
+                    <p class = "section_title">Time</p>
+                    <p id="Middle_Time">Unknown</p>
+                </div>
+                <div id = "Index_stats" class="stat_box">
+                    <p class = "finger_title">Index</p>
+                    <p class = "section_title">Ruggedness</p>
+                    <p class = "metric_info">Number of sub-movements :</p>
+                    <p id="Index_NSM">Unknown</p>
+                    <p class = "metric_info">dimensionless squared jerk :</p>
+                    <p id="Index_LDSJ">Unknown</p>
+                    <p class = "metric_info">Sparc :</p>
+                    <p id="Index_SPARC">Unknown</p>
+                    <p class = "section_title">Time</p>
+                    <p id="Index_Time">Unknown</p>
+                </div>
+            </div>
+        </div>
+        <div id = "statistics_HOC">
+            <div class="statistics_boxes">
+                <div class="stat_box">
+                    <p class = "finger_title">Pinky</p>
+                    <p class = "section_title">Range of motion</p>
+                    <p id="Pinky_Range">Unknown</p>
+                </div>
+                <div class="stat_box">
+                    <p class = "finger_title">Ring Finger</p>
+                    <p class = "section_title">Range of motion</p>
+                    <p id="Ring_Range">Unknown</p>
+                </div>
+                <div class="stat_box">
+                    <p class = "finger_title">Middle Finger</p>
+                    <p class = "section_title">Range of motion</p>
+                    <p id="Middle_Range">Unknown</p>
+                </div>
+                <div class="stat_box">
+                    <p class = "finger_title">Index Finger</p>
+                    <p class = "section_title">Range of motion</p>
+                    <p id="Index_Range">Unknown</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id = "live_data">
+    </div>
+</div>
+
+<script src="chart.js"></script>
+<script type="text/javascript" src="interface.js"></script>
+
+</body>
+</html>

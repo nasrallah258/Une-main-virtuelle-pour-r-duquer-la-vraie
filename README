@@ -1,0 +1,15 @@
+To use this project you must (in this order) :
+- Set up the manus gloves correctly
+- Launch the programm Manus Core
+- Launch the python script "run_websocket_server.py"
+- Launch the project "patient_interface" in unity 
+- Launch the page interface.html with a browser
+
+What's in this directory?
+data_processing.py : this implements the various metrics for fluidity, how we detect a certain movement has been done, etc.
+websocket_server.py : this implements the server logic. This is what keeps a buffer of the messages we want to send, the current state of the exercice, etc.
+run_websocket_server.py : this uses the asyncio library to actually run the websocket server and handle the udp socket. 
+
+patient_interface : this gets the data from the Manus glove and sends it to the python server. It also receives instructions from the server and implements the interface for the patient
+
+interface.html : this is the web page for the health practitioner giving them the information.
