@@ -2,7 +2,7 @@ To use this project you must (in this order) :
 - Set up the manus gloves correctly
 - Launch the programm Manus Core
 - Launch the python script "run_websocket_server.py"
-- Launch the project "patient_interface" in unity 
+- Launch the project "patient_interface" in unity and start the scene.
 - Launch the page interface.html with a browser
 
 How to perform the exercises :
