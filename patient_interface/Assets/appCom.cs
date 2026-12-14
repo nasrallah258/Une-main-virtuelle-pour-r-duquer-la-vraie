@@ -99,6 +99,7 @@ public class NewBehaviourScript : MonoBehaviour
         if ((getIndexHeight() - heightIndexStartExercise < -0.05) && reachedUpperThreshold){
             reachedUpperThreshold = false; 
             fallingBallBehavior.pushUp();
+            ExerciseWorlds.Tap(); // un lotus éclot
         }
     }
 
@@ -167,6 +168,7 @@ public class NewBehaviourScript : MonoBehaviour
 
                 /*"Sequential Finger Opposition" exercise*/
                 case "shine": //make a certain finger start shining
+                    ExerciseWorlds.Shine(dataFrame.shine);
                     for (int i = 0; i < 5; i++){
                         GameObject partSystem = GameObject.Find(fingers[i]+"shinyParts");
                         if ((dataFrame.shine == fingers[i]) || ("Thumb" == fingers[i])){
@@ -179,6 +181,7 @@ public class NewBehaviourScript : MonoBehaviour
                     break;
 
                 case "stopSFO": //stop all fingers shining
+                    ExerciseWorlds.Finish(2);
                     for (int i = 0; i < 5; i++){
                         GameObject partSystem = GameObject.Find(fingers[i]+"shinyParts");
                         partSystem.GetComponent<ParticleSystem>().Stop();
@@ -187,15 +190,18 @@ public class NewBehaviourScript : MonoBehaviour
 
                 /*"Hand Opening and Closing" exercise*/
                 case "startHOC": //start displaying the growing sphere 
+                    ExerciseWorlds.Show(1);
                     growingSphere.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
                     growingBallRenderer.enabled = true;
                     break;
 
                 case "stopHOC": //stop displaying the growing sphere 
+                    ExerciseWorlds.Finish(1);
                     growingBallRenderer.enabled = false;
                     break;
 
                 case "changeBallSize": //change size of the growing sphere 
+                    ExerciseWorlds.SetCount(dataFrame.ballSize);
                     double ballSize = Math.Pow(1.2, dataFrame.ballSize)*0.05;
                     growingSphere.transform.localScale = new Vector3((float) ballSize, (float) ballSize, (float) ballSize);
                     break;
@@ -203,6 +209,7 @@ public class NewBehaviourScript : MonoBehaviour
 
                 /*"Finger Tapping Test" exercise*/
                 case "startFTT": //start displaying the sphere, bar and score
+                    ExerciseWorlds.Show(0);
                     fallingSphere.transform.position = new Vector3(-0.25f, -0.075f, 0f);
                     fallingBallRenderer.enabled = true;
                     referenceBarRenderer.enabled = true;
@@ -213,6 +220,7 @@ public class NewBehaviourScript : MonoBehaviour
                     break;
 
                 case "stopFTT": //stop displaying the sphere, bar and score
+                    ExerciseWorlds.Finish(0);
                     fallingBallRenderer.enabled = false;
                     referenceBarRenderer.enabled = false;
                     scoreDisplayRenderer.enabled = false;
